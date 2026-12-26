@@ -1,0 +1,23 @@
+<html xmlns:th="https://www.thymeleaf.org/">
+	<link>
+		<title>WEB APP</title>
+		<!--<style>
+			.mydesign{
+				color: red;
+				background-color: yellow;
+			}
+		</style>-->
+		<link rel="stylesheet" th:href="@{/mycss/design.css}"></link>
+		<!--<script>
+			alert("Welcome to page!")
+		</script>-->
+		<script type="text/javascript" th:src="@{/myjs/setup.js}"></script>
+	</head>
+	<body>
+		<h2>WELCOME TO SPRING BOOT + THYMELEAF EXAMPLE</h2>
+		<p class="mydesign"> SAMPLE CSS </p>
+		<p>This is a product code <span th:text="${prodCode}"></span></p>
+		<p>This is a product code [[${prodCode}]]</p>
+		<img th:src="@{/images/java.png}" height="300" >
+	</body>
+</html>

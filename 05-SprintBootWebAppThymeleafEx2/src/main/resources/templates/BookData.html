@@ -1,0 +1,16 @@
+<html xmlns:th="https://www.thymeleaf.org/">
+	<head>
+		<title>WELCOME THYMELEAF DEMO</title>
+	</head>
+	<body>
+		<h3>Book Data</h3>
+		<span th:text="${bob}"></span>
+		<br/>
+		[[${bob}]]
+		<br/>
+		<span th:text="${bob.bookId}"></span>
+		<br/>
+		[[${bob.bookName}]]
+		
+	</body>
+</html>
