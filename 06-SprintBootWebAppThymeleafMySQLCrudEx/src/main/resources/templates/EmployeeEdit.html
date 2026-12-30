@@ -1,0 +1,100 @@
+<html xmlns:th="https://www.thymeleaf.org/">
+	<head>
+		<title>
+			EMPLOYEE EDIT
+		</title>
+		<style>
+			body{
+				font-size: 25px;
+				font-family: Roboto, Arial, sans-serif;
+				height: 95vh;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+			}
+			form{
+				text-align: right;
+			}
+			input,select{
+				margin-bottom: 25px;
+			}
+			input[type=submit],a {
+				font-size: 20px;
+				font-family: Roboto;
+				display: inline-block;
+				text-decoration: none;
+				text-align: center;
+				color: white;
+				background: black;
+				border: none;
+				padding: 4px;
+				border-radius: 5px;
+				cursor: pointer;
+			}
+			a{
+				margin-right: 5px;
+			}			
+			a:hover, input[type=submit]:hover{
+				color: rgb(229, 229, 229);
+				background-color: rgb(60, 60, 60);
+				transform: scale(1.05);
+			}
+			
+			a:active, input[type=submit]:active{
+				background-color: rgb(60, 60, 60);
+				transform: scale(0.98);
+			}
+			select, input[type=text] {
+			    width: 200px;
+			    height: 30px;
+			    padding: 4px 8px;
+			}
+			
+			span{
+				color:green;	
+				font-weight: bold;		
+			}
+		</style>
+	</head>
+	<body>
+		<h2>🤵UPDATE DETAILS!</h2>
+		<form th:action="@{/employee/update}" method="POST" th:object="${employee}">
+			<label for="empId">ID:</label>
+			<input type="text" th:field="*{empId}" readonly disabled >
+			<input type="hidden" th:field="*{empId}">
+			
+			<br/>
+
+			<label for="empName">Name:</label>
+			<input type="text"  th:field="*{empName}" required autofocus>
+			
+			<br/>
+			
+			<label for="empSal">Salary:</label>
+			<input type="text"  th:field="*{empSal}" required>
+			
+			<br/>
+						
+			<label for="empDept">Dept:</label>
+			<!--<select th:field="*{empDept}" required>
+				<option value="" selected disabled hidden>SELECT</option>
+				<option value="DEV">Developer</option>
+				<option value="BA">Business Analyst</option>
+				<option value="QA">Quality Analyst</option>
+			</select>-->
+			<select th:field="*{empDept}" required>
+				<option value="" selected disabled hidden>SELECT</option>
+				<option th:each="dept, i:${deptVals}"
+					th:value="${deptCodes[i.index]}"
+					th:text="${dept}"
+				></option>
+			</select>
+			
+			<br/>
+			
+			<a href="/employee/all">🔍 SHOW</a>
+			<input type="submit" value="✏️ UPDATE"/>
+		</form>	
+	</body>
+</html>
